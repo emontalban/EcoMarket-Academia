@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aprende a diseñar automatizaciones de mensajería seguras con WhatsApp Business, Telegram y Manychat.">
+  <title>EcoMarket Academy | Automatización segura de mensajería</title>
+  <link rel="icon" href="imagenes/ecomarket.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio"><img src="imagenes/ecomarket.png" alt="" width="44" height="44"><span>EcoMarket <small>ACADEMIA DIGITAL</small></span></a>
+      <p class="side-label">ITINERARIO</p>
+      <nav aria-label="Módulos" id="navigation">
+        <a href="#inicio" class="nav-link" data-section="inicio"><span class="nav-icon">⌂</span> Inicio</a>
+        <a href="#fundamentos" class="nav-link" data-section="fundamentos"><span class="nav-icon">◈</span> Fundamentos</a>
+        <a href="#seguridad" class="nav-link" data-section="seguridad"><span class="nav-icon">◷</span> Seguridad y 24 h</a>
+        <a href="#practica" class="nav-link" data-section="practica"><span class="nav-icon">↳</span> Práctica guiada</a>
+        <a href="#laboratorio" class="nav-link" data-section="laboratorio"><span class="nav-icon">▣</span> Laboratorio EcoMarket</a>
+        <a href="#adaptacion" class="nav-link" data-section="adaptacion"><span class="nav-icon">⇄</span> Adaptación a WhatsApp</a>
+        <a href="#evaluacion" class="nav-link" data-section="evaluacion"><span class="nav-icon">✓</span> Evaluación y entrega</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="progress-label"><span>Tu progreso</span><strong id="progress-value">0%</strong></div>
+        <progress id="progress-bar" value="0" max="7"></progress>
+        <p id="progress-caption">0 de 7 módulos completados</p>
+        <button id="teacher-toggle" class="mode-btn" type="button" aria-pressed="false">Modo profesora</button>
+        <button id="present-toggle" class="mode-btn subtle" type="button" aria-pressed="false">Modo presentación</button>
+      </div>
+    </aside>
+    <main id="contenido" tabindex="-1">
+      <header class="topbar"><button id="mobile-menu" aria-label="Abrir navegación" aria-expanded="false">☰</button><span id="breadcrumb">Inicio</span><div class="top-actions"><span class="status-dot"></span><span id="mode-label">Modo alumno</span><button id="exit-present" type="button" hidden>Salir de presentación</button></div></header>
+      <div class="content">
+        <section id="inicio" class="page" aria-labelledby="inicio-title">
+          <div class="hero">
+            <div class="hero-copy"><div class="eyebrow">RETO 5 · AUTOMATIZACIÓN NO-CODE</div><h1 id="inicio-title">Automatización segura de mensajería</h1><p>Aprende cómo funciona WhatsApp Business y construye un chatbot de atención al cliente con Telegram y Manychat, sin contratar un servicio de pago.</p><div class="hero-actions"><a class="button primary" href="#fundamentos">Comenzar el reto →</a><a class="button ghost" href="#laboratorio">Probar el chatbot</a></div></div>
+            <div class="hero-visual"><img src="imagenes/ecomarket.png" alt="Logotipo de EcoMarket, bolsa sonriente con hojas verdes"><div class="hero-note"><span class="dot teal"></span> Caso práctico · Tienda sostenible</div></div>
+          </div>
+          <div class="notice"><strong>Dos plataformas, un mismo objetivo.</strong> La práctica real se realiza con Telegram + Manychat Free. La aplicación de las políticas de WhatsApp Business se estudia y simula; no conectamos una cuenta real de WhatsApp ni enviamos mensajes desde ella.</div>
+          <h2>Qué vas a aprender</h2>
+          <div class="module-grid">
+            <a class="module" href="#fundamentos"><span class="module-icon">01</span><h3>Fundamentos</h3><p>API oficial, BotFather, tokens y diferencias entre plataformas.</p><span class="link-text">Explorar →</span></a>
+            <a class="module" href="#seguridad"><span class="module-icon amber">02</span><h3>Seguridad y 24 horas</h3><p>Consentimiento, plantillas, riesgos y simulador de atención.</p><span class="link-text">Explorar →</span></a>
+            <a class="module" href="#practica"><span class="module-icon blue">03</span><h3>Práctica guiada</h3><p>Construye y prueba el bot real paso a paso con capturas.</p><span class="link-text">Empezar →</span></a>
+            <a class="module" href="#laboratorio"><span class="module-icon">04</span><h3>Laboratorio EcoMarket</h3><p>Prueba pedidos, consultas, baja y atención humana.</p><span class="link-text">Experimentar →</span></a>
+            <a class="module" href="#adaptacion"><span class="module-icon violet">05</span><h3>Adaptación a WhatsApp</h3><p>Rediseña el flujo y clasifica los mensajes.</p><span class="link-text">Explorar →</span></a>
+            <a class="module" href="#evaluacion"><span class="module-icon amber">06</span><h3>Evaluación</h3><p>Comprueba lo aprendido con un test y un reto final.</p><span class="link-text">Evaluar →</span></a>
+          </div>
+          <div class="teacher-only panel"><h2>Guía docente</h2><p>Propuesta de nivel inicial: 2 sesiones de 90 minutos. Primera sesión: teoría, seguridad y creación/conexión. Segunda sesión: flujos, pruebas y adaptación. Permite trabajo por parejas (empresa y cliente). Ajusta la duración a la experiencia del grupo y no compartas credenciales.</p><p><strong>Materiales:</strong> navegador, cuenta Telegram, Manychat Free, esta web. No se requieren conocimientos de programación. El modo profesora muestra las soluciones orientativas; no es una zona privada.</p></div>
+        </section>
+
+        <section id="fundamentos" class="page" hidden aria-labelledby="fund-title">
+          <div class="page-heading"><span class="eyebrow">FUNDAMENTOS</span><h1 id="fund-title">WhatsApp, Telegram y las APIs</h1><p>Antes de automatizar, entiende qué herramienta hace cada trabajo.</p></div>
+          <div class="three-grid">
+            <article class="panel"><div class="tag">Uso personal</div><h2>WhatsApp Messenger</h2><p>Comunicación habitual entre personas. No está diseñado para gestionar automatizaciones empresariales externas.</p></article>
+            <article class="panel"><div class="tag">Pequeños negocios</div><h2>WhatsApp Business App</h2><p>Perfil empresarial, catálogo, etiquetas, saludo, ausencia y respuestas rápidas seleccionadas por un empleado. Es una aplicación, no la Cloud API.</p></article>
+            <article class="panel accent"><div class="tag green">Integraciones oficiales</div><h2>WhatsApp Business Platform</h2><p>La Cloud API permite conectar programas, CRM y chatbots con el canal oficial de Meta. Tiene políticas específicas, límites y posibles costes.</p></article>
+          </div>
+          <h2>Pregunta guía 1 · ¿API oficial o automatización no oficial por QR?</h2>
+          <div class="two-grid">
+            <article class="panel"><h3>Conexión oficial</h3><div class="mini-flow"><span>Manychat / aplicación</span><span class="arrow">↓</span><span>API oficial + credenciales</span><span class="arrow">↓</span><span>Cliente</span></div><p>Acceso autorizado, plantillas, mecanismos oficiales de seguimiento y cumplimiento. No garantiza que nunca haya restricciones.</p></article>
+            <article class="panel risk"><h3>Automatización no autorizada</h3><div class="mini-flow"><span>Herramienta externa</span><span class="arrow">↓</span><span>Sesión web emulada mediante QR</span><span class="arrow">↓</span><span>Cliente</span></div><p>Puede incumplir las condiciones, provocar desconexiones o exponer datos. El QR en sí no es el problema: WhatsApp Web y ciertos procesos de conexión autorizados también utilizan QR.</p></article>
+          </div>
+          <h2>¿Por qué practicamos con Telegram?</h2>
+          <div class="table-wrap"><table><thead><tr><th>Característica</th><th>WhatsApp Cloud API</th><th>Telegram Bot API</th></tr></thead><tbody>
+            <tr><td>Canal oficial</td><td>Meta</td><td>Telegram</td></tr><tr><td>Manychat Free</td><td>No incluye WhatsApp</td><td>Incluye Telegram</td></tr><tr><td>Botones y flujos</td><td>Sí, con restricciones propias</td><td>Sí</td></tr><tr><td>Ventana de atención de 24 h</td><td>Sí</td><td>No existe esa regla de Meta</td></tr><tr><td>Plantillas aprobadas por Meta</td><td>Obligatorias fuera de la ventana</td><td>No</td></tr><tr><td>Inicio del contacto</td><td>Consentimiento y plantilla cuando corresponde</td><td>El usuario debe iniciar el bot antes de que este pueda escribirle</td></tr></tbody></table></div>
+          <div class="notice"><strong>Manychat Free:</strong> según la documentación consultada (diciembre de 2026), incluye hasta 25 contactos activos al mes, Telegram y hasta 4 automatizaciones en vivo. Las funciones adicionales y automatizaciones predeterminadas deben verificarse en cada cuenta. No es lo mismo que una prueba de pago de 14 días.</div>
+          <h2>Glosario esencial</h2>
+          <div class="glossary">
+            <details><summary>API · Interfaz de programación</summary><p>Conjunto de reglas que permite a dos sistemas comunicarse. Manychat usa la API de Telegram para crear y recibir mensajes.</p></details>
+            <details><summary>Bot y chatbot</summary><p>Programa que realiza tareas; un chatbot se especializa en interacciones conversacionales.</p></details>
+            <details><summary>BotFather</summary><p>Bot oficial que crea la identidad de un bot de Telegram, administra su perfil y genera su token.</p></details>
+            <details><summary>Token</summary><p>Credencial secreta que autoriza el control del bot. Trátala como una contraseña. Nunca se publica ni se comparte en capturas o código frontend. Si se expone, revócala y genera una nueva.</p></details>
+            <details><summary>Trigger, acción, flujo y ramificación</summary><p>El disparador inicia el proceso; la acción ejecuta una tarea; el flujo encadena acciones; la ramificación crea caminos según la interacción.</p></details>
+            <details><summary>Keyword, opt-in, opt-out y escalamiento</summary><p>Keyword activa una respuesta al reconocer texto; opt-in es la aceptación de comunicaciones y opt-out su retiro; escalamiento deriva a una persona.</p></details>
+          </div>
+        </section>
+
+        <section id="seguridad" class="page" hidden aria-labelledby="seg-title">
+          <div class="page-heading"><span class="eyebrow">SEGURIDAD</span><h1 id="seg-title">La ventana de atención y las plantillas</h1><p>Pregunta guía 2: cuándo responder libremente y cuándo utilizar una plantilla.</p></div>
+          <article class="panel"><h2>La regla de las 24 horas</h2><p>En WhatsApp Cloud API, cada mensaje nuevo del cliente permite responder durante las 24 horas posteriores. Los mensajes de la empresa no reinician el plazo. Fuera de él, los envíos requieren una plantilla aprobada y deben ajustarse a las preferencias del cliente y a la finalidad de la comunicación.</p>
+            <div class="timeline"><div class="timeline-open">0–24 h · Respuesta libre</div><div class="timeline-closed">24 h en adelante · Plantilla</div></div><div class="timeline-label"><span>Cliente escribe</span><span>24 horas</span><span>Ventana cerrada</span></div>
+            <p class="small">Esta restricción corresponde a la API de WhatsApp Business; no es una regla de Telegram ni de los chats manuales de WhatsApp Business App.</p></article>
+          <div class="two-grid sim-grid">
+            <article class="panel"><h2>Simulador de las 24 horas</h2><label for="hours">Tiempo desde el último mensaje del cliente</label><div class="big-number"><span id="hours-output">8</span> <small>horas</small></div><input id="hours" type="range" min="0" max="72" value="8"><div class="range-label"><span>0 h</span><span>24 h</span><span>48 h</span><span>72 h</span></div><label class="check-line"><input id="never" type="checkbox"> El cliente nunca ha escrito</label><label class="check-line"><input id="optin" type="checkbox" checked> Autorizó el aviso de pedido</label><label class="check-line"><input id="approved" type="checkbox"> Hay plantilla Utility aprobada</label><label class="check-line"><input id="revoked" type="checkbox"> El cliente canceló los avisos</label><button class="button secondary" id="reset-window" type="button">Simular nuevo mensaje del cliente</button></article>
+            <article class="panel output-panel"><div id="window-badge" class="tag green">Ventana abierta</div><h2 id="window-result" aria-live="polite"></h2><p id="window-reason"></p><div class="message-sample" id="window-example"></div><p class="small">Caso: EcoMarket quiere responder a una consulta o comunicar una actualización del pedido. El ejercicio simula las reglas; no envía mensajes.</p></article>
+          </div>
+          <h2>Tipos de plantillas</h2><div class="three-grid">
+            <article class="panel"><span class="tag green">Utility</span><h3>Operaciones del cliente</h3><p>Confirmaciones, cambios de estado, reservas o envíos vinculados a una operación concreta y no promocional.</p><blockquote>Tu pedido EM-1059 ha salido del almacén.</blockquote></article>
+            <article class="panel"><span class="tag amber">Marketing</span><h3>Comunicaciones comerciales</h3><p>Ofertas, novedades o promociones. Deben respetar la autorización y preferencias correspondientes.</p><blockquote>Descuento del 20 % este fin de semana.</blockquote></article>
+            <article class="panel"><span class="tag violet">Authentication</span><h3>Verificación de identidad</h3><p>Códigos de acceso de un solo uso, según las especificaciones de Meta.</p><blockquote>Tu código de verificación es 458921.</blockquote></article>
+          </div>
+          <h2>Pregunta guía 3 · Evitar bloqueos y malas prácticas</h2>
+          <div class="table-wrap"><table><thead><tr><th>Evitar</th><th>Aplicar</th></tr></thead><tbody><tr><td>Comprar números, enviar spam o publicidad inesperada</td><td>Obtener permiso y explicar qué se enviará.</td></tr><tr><td>Automatizadores no autorizados</td><td>Canales y APIs oficiales.</td></tr><tr><td>Mensajes libres fuera de 24 horas</td><td>Plantilla adecuada, aprobada y permiso vigente.</td></tr><tr><td>Ignorar bajas y enviar mensajes repetidos</td><td>Registrar la retirada; bloquear duplicados y respetar preferencias.</td></tr><tr><td>Chatbot sin alternativa humana</td><td>Una vía clara de escalamiento y respuesta humana.</td></tr><tr><td>Exponer tokens o datos de pedidos</td><td>Preservar credenciales y verificar identidad antes de mostrar información privada.</td></tr></tbody></table></div>
+          <article class="panel"><h3>Consentimiento: ejemplo de un formulario ficticio</h3><label class="check-line"><input type="checkbox"> Deseo recibir confirmaciones y actualizaciones de mi pedido de EcoMarket.</label><label class="check-line"><input type="checkbox"> Deseo recibir ofertas comerciales de EcoMarket.</label><p class="small">Ejemplo sin recogida ni envío de datos. Separar categorías de comunicaciones es una buena práctica de transparencia. Aceptar un pedido no equivale a aceptar publicidad. Utilizar la API oficial reduce riesgos, pero no evita bloqueos si se vulneran las políticas.</p></article>
+        </section>
+
+        <section id="practica" class="page" hidden aria-labelledby="pract-title">
+          <div class="page-heading"><span class="eyebrow">PRÁCTICA REAL</span><h1 id="pract-title">Construye EcoMarket en Manychat</h1><p>Reproduce el flujo funcional que hemos probado con Telegram. Cada etapa incluye pasos, texto de ejemplo y capturas reales cuando están disponibles.</p></div>
+          <div class="notice"><strong>Antes de comenzar:</strong> crea un bot de prueba y usa datos ficticios. Puedes probar como cliente con otra cuenta Telegram si dispones de ella. No publiques los tokens, teléfonos ni capturas de datos personales. Evita la prueba Pro de 14 días; selecciona Free.</div>
+          <div class="guide-head"><h2>Itinerario de laboratorio</h2><span id="guide-counter" class="tag">0 / 14</span></div>
+          <div class="guide-progress"><progress id="guide-progress" max="14" value="0"></progress></div>
+          <div id="guide-steps"></div>
+          <article class="panel teacher-only"><h3>Notas para quien imparte la práctica</h3><p>Proyecta el editor visual y configura cada rama primero en vista previa. Haz trabajar al alumnado por parejas: una persona crea su propia conexión y otra prueba el bot; no se comparten tokens. Revisa el plan de cada cuenta, pues los menús y límites pueden cambiar. Si la respuesta predeterminada no cabe en el plan gratuito, prueben dos pedidos o reutilicen el menú y documenten la limitación.</p></article>
+        </section>
+
+        <section id="laboratorio" class="page" hidden aria-labelledby="lab-title">
+          <div class="page-heading"><span class="eyebrow">LABORATORIO INTERACTIVO</span><h1 id="lab-title">Prueba el asistente de EcoMarket</h1><p>Una reproducción educativa del comportamiento probado, sin conexión a Telegram, Manychat ni WhatsApp.</p></div>
+          <div class="lab-grid">
+            <article class="panel chat-panel">
+              <div class="chat-header"><img src="imagenes/ecomarket.png" alt="" width="44" height="44"><div><strong>EcoMarket</strong><small>Asistente de prueba</small></div><span class="tag" id="lab-status">Suscrito</span></div>
+              <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversación de prueba"></div>
+              <div id="chat-options" class="chat-options"></div>
+              <form id="chat-form" class="chat-form"><label class="sr-only" for="chat-input">Escribe tu mensaje</label><input id="chat-input" autocomplete="off" placeholder="Escribe EM-1058 o un mensaje"><button class="button primary" type="submit">Enviar</button></form>
+              <div class="chat-footer"><button id="reset-chat" class="button text-button" type="button">Reiniciar simulación</button><span>Datos ficticios</span></div>
+            </article>
+            <aside class="lab-aside">
+              <article class="panel"><h2>Pedidos de ejemplo</h2><div class="order-key"><button class="copy-code" data-copy="EM-1058">EM-1058</button><span>Pendiente · 15 €</span></div><div class="order-key"><button class="copy-code" data-copy="EM-1059">EM-1059</button><span>Enviado · 18 €</span></div><div class="order-key"><button class="copy-code" data-copy="EM-1060">EM-1060</button><span>Entregado · 12 €</span></div><p class="small">Pulsa un código para copiarlo. Puedes escribir también <code>em-1058</code> o <code>EM-9999</code>. No hay persistencia de estados de pedido.</p></article>
+              <article class="panel"><h3>Estado de la atención</h3><dl class="state-list"><dt>Suscripción</dt><dd id="subscription-state">Activa</dd><dt>Conversación humana</dt><dd id="inbox-state">Cerrada</dd><dt>Automatizaciones</dt><dd id="automation-state">Activas</dd></dl><button id="agent-reply" type="button" class="button secondary" disabled>Responder como agente</button><button id="agent-close" type="button" class="button secondary" disabled>Resolver, reactivar y cerrar</button><p class="small">Los controles reproducen el papel del agente en Inbox. Las pausas son simuladas; reanuda manualmente. Para recuperar la suscripción escribe <code>Subscribe</code>.</p></article>
+              <article class="panel"><h3>Qué debes comprobar</h3><ul><li>El código exacto inicia su flujo.</li><li>Confirmar y cancelar son decisiones distintas.</li><li>Un código no reconocido recibe respuesta.</li><li>La atención humana pausa el chatbot.</li><li>Cancelar avisos retira la suscripción.</li></ul></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="adaptacion" class="page" hidden aria-labelledby="adapt-title">
+          <div class="page-heading"><span class="eyebrow">DISEÑO DEL FLUJO</span><h1 id="adapt-title">Del bot de Telegram a WhatsApp Business</h1><p>Resuelve el reto original con el mapa de una automatización segura y sus condiciones.</p></div>
+          <div class="two-grid">
+            <article class="panel"><h2>Menú en Telegram</h2><p>Cinco botones directos que hemos configurado.</p><div class="menu-preview"><span>🛒 Mis pedidos</span><span>📦 Envíos</span><span>❓ Consultas</span><span>👤 Atención humana</span><span>🔕 Cancelar avisos</span></div></article>
+            <article class="panel"><h2>Menú en WhatsApp</h2><p>Adaptación mediante una lista de cinco opciones: los botones de respuesta se limitan a tres.</p><button id="wa-list-toggle" class="button secondary" type="button" aria-expanded="false">Ver opciones de lista</button><div id="wa-list" class="menu-preview" hidden><span>🛒 Mis pedidos</span><span>📦 Envíos</span><span>❓ Consultas</span><span>👤 Atención humana</span><span>🔕 Cancelar avisos</span></div><p class="small">Visualización del diseño, no es una conexión real.</p></article>
+          </div>
+          <h2>Flujo A · Confirmación / actualización de un pedido</h2>
+          <article class="panel flow-panel"><div class="flow-node">Disparador: pedido confirmado en el sistema</div><div class="flow-arrow">↓</div><div class="flow-node decision">¿Tiene permiso y no ha solicitado la baja?</div><div class="branch"><div><span class="branch-label no">NO</span><div class="flow-node stop">No enviar aviso</div></div><div><span class="branch-label yes">SÍ</span><div class="flow-node decision">¿Ventana de atención abierta?</div><div class="branch"><div><span class="branch-label yes">SÍ</span><div class="flow-node free">Mensaje libre pertinente</div></div><div><span class="branch-label no">NO</span><div class="flow-node decision">¿Plantilla Utility aprobada?</div><div class="branch compact"><div><span class="branch-label yes">SÍ</span><div class="flow-node template">Enviar plantilla</div></div><div><span class="branch-label no">NO</span><div class="flow-node stop">No enviar</div></div></div></div></div></div></div><div class="flow-caption">Registrar el resultado del envío y evitar duplicados. Este disparador externo es un diseño propuesto: en Telegram hemos simulado la confirmación por el cliente, no conectado una tienda o base de datos.</div></article>
+          <h2>Flujo B · Respuesta a dudas</h2>
+          <article class="panel flow-panel"><div class="flow-node">Cliente envía un mensaje</div><div class="flow-arrow">↓</div><div class="flow-node free">Abrir o reiniciar ventana · Bienvenida + lista</div><div class="flow-arrow">↓</div><div class="branch three-branch"><div><div class="flow-node">Mis pedidos</div><div class="flow-arrow">↓</div><div class="flow-node">Identificar y consultar pedido</div></div><div><div class="flow-node">Consultas</div><div class="flow-arrow">↓</div><div class="flow-node">Responder FAQ</div></div><div><div class="flow-node">Atención humana</div><div class="flow-arrow">↓</div><div class="flow-node">Abrir chat y pausar bot</div></div></div><div class="flow-arrow">↓</div><div class="flow-node decision">Revisar ventana antes de responder</div><div class="branch"><div><span class="branch-label yes">ABIERTA</span><div class="flow-node free">Respuesta libre</div></div><div><span class="branch-label no">CERRADA</span><div class="flow-node template">Solo plantilla adecuada, si hay permiso; si no, esperar un mensaje nuevo</div></div></div><p class="flow-caption">La baja debe estar accesible, registrarse y respetarse también durante la atención humana.</p></article>
+          <div class="legend"><span><i class="swatch free"></i>Mensaje libre</span><span><i class="swatch template"></i>Plantilla aprobada</span><span><i class="swatch decision"></i>Comprobación</span><span><i class="swatch stop"></i>No enviar</span></div>
+          <h2>Diseña una plantilla Utility</h2>
+          <div class="two-grid">
+            <article class="panel"><span class="tag amber">Propuesta sin aprobación real</span><h3>pedido_enviado</h3><p>Categoría: Utility · Idioma: español</p><pre id="template-text">Hola, {{1}}.
+
+Tu pedido {{2}} ha salido de nuestro almacén.
+
+La entrega está prevista para el {{3}}.
+
+Gracias por confiar en EcoMarket.</pre><button class="button secondary" data-copy-target="template-text" type="button">Copiar plantilla</button></article>
+            <article class="panel"><h3>Personalizar vista previa</h3><label for="tpl-name">Nombre</label><input id="tpl-name" value="Laura"><label for="tpl-order">Número de pedido</label><input id="tpl-order" value="EM-1059"><label for="tpl-date">Fecha de entrega</label><input id="tpl-date" value="21 de diciembre"><div id="tpl-preview" class="message-sample"></div><p class="small">Variables ficticias. En producción hay que presentar la plantilla a Meta y obtener aprobación antes de utilizarla fuera de la ventana.</p></article>
+          </div>
+          <h2>Clasifica el tipo de mensaje</h2><div id="classify" class="panel"></div>
+        </section>
+
+        <section id="evaluacion" class="page" hidden aria-labelledby="eval-title">
+          <div class="page-heading"><span class="eyebrow">EVALUACIÓN</span><h1 id="eval-title">Pon a prueba tus conocimientos</h1><p>Responde a las preguntas, revisa las explicaciones y completa la entrega.</p></div>
+          <div class="panel"><div class="guide-head"><h2>Test de comprensión</h2><span class="tag" id="quiz-count">0 / 10</span></div><form id="quiz"></form><div class="quiz-actions"><button class="button primary" id="grade-quiz" type="button">Corregir test</button><button class="button secondary" id="reset-quiz" type="button">Repetir</button></div><div id="quiz-result" aria-live="polite"></div></div>
+          <article class="panel"><h2>Proyecto final</h2><p>Presenta el caso EcoMarket, el diseño de atención y la adaptación a WhatsApp. Usa datos de prueba y no compartas tokens.</p><div id="deliverables"></div><button class="button secondary" id="download-results" type="button">Descargar registro local de aprendizaje</button><p class="small">El archivo se genera en tu navegador. No se envían resultados ni se registran calificaciones centralmente.</p></article>
+          <article class="panel teacher-only"><h2>Solucionario y rúbrica docente</h2><p>Comprueba el razonamiento, no solo el resultado. Una respuesta fuera de plazo sin permiso o sin plantilla debe bloquearse. Valora que la práctica de Telegram sea real y la adaptación a WhatsApp un diseño documentado.</p><div class="table-wrap"><table><thead><tr><th>Criterio</th><th>Peso</th></tr></thead><tbody><tr><td>API oficial y diferencias de plataformas</td><td>15 %</td></tr><tr><td>Ventana de 24 h</td><td>20 %</td></tr><tr><td>Plantillas</td><td>15 %</td></tr><tr><td>Diseño de flujos y pruebas</td><td>25 %</td></tr><tr><td>Consentimiento, baja y seguridad</td><td>15 %</td></tr><tr><td>Claridad y documentación</td><td>10 %</td></tr></tbody></table></div><details><summary>Soluciones orientativas del test</summary><div id="teacher-key"></div></details><p>Preguntas abiertas para debate: ¿qué pasaría si el cliente reescribe un código después de confirmarlo?, ¿cómo verificar su identidad?, ¿qué cambios necesitaría una integración real con datos de tienda?</p></article>
+          <article class="panel"><h2>Fuentes oficiales</h2><p class="small">Consultadas en diciembre de 2026. Las condiciones y planes pueden cambiar.</p>
+            <ul class="source-list">
+              <li><a href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener noreferrer">WhatsApp Business Messaging Policy</a> · consentimiento, 24 horas, plantillas y cumplimiento.</li>
+              <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/" target="_blank" rel="noopener noreferrer">Meta for Developers · WhatsApp Business Platform</a></li>
+              <li><a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener noreferrer">Telegram · De BotFather a un primer bot</a></li>
+              <li><a href="https://core.telegram.org/bots/api" target="_blank" rel="noopener noreferrer">Telegram Bot API</a></li>
+              <li><a href="https://help.manychat.com/es/articles/17742189-plan-free" target="_blank" rel="noopener noreferrer">Manychat · Plan Free</a></li>
+              <li><a href="https://help.manychat.com/es/articles/17742232-como-vincular-tu-cuenta-de-telegram-con-manychat" target="_blank" rel="noopener noreferrer">Manychat · Conectar Telegram</a></li>
+              <li><a href="https://help.manychat.com/en/articles/17742064-how-to-use-keywords-trigger-in-manychat" target="_blank" rel="noopener noreferrer">Manychat · Disparadores por palabras clave</a></li>
+              <li><a href="https://help.manychat.com/en/articles/17742069-default-reply-in-manychat" target="_blank" rel="noopener noreferrer">Manychat · Respuesta predeterminada</a></li>
+              <li><a href="https://help.manychat.com/es/articles/17742075-como-pausar-todas-las-automatizaciones" target="_blank" rel="noopener noreferrer">Manychat · Pausar automatizaciones</a></li>
+            </ul>
+          </article>
+        </section>
+        <footer class="page-footer"><button id="prev-page" class="button secondary" type="button">← Anterior</button><button id="complete-page" class="button secondary" type="button">Marcar módulo completado</button><button id="next-page" class="button primary" type="button">Siguiente →</button></footer>
+        <p class="app-footer">EcoMarket · Proyecto educativo · Sin conexión a servicios reales</p>
+      </div>
+    </main>
+  </div>
+  <dialog id="image-dialog"><div class="dialog-header"><span id="image-title">Captura de la práctica</span><button id="image-close" aria-label="Cerrar imagen">×</button></div><img id="image-full" alt=""></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
