@@ -61,14 +61,36 @@
             <article class="panel accent"><div class="tag green">Integraciones oficiales</div><h2>WhatsApp Business Platform</h2><p>La Cloud API permite conectar programas, CRM y chatbots con el canal oficial de Meta. Tiene políticas específicas, límites y posibles costes.</p></article>
           </div>
           <h2>Pregunta guía 1 · ¿API oficial o automatización no oficial por QR?</h2>
+          <p>
+            Existen diferentes formas de conectar WhatsApp Business
+            con herramientas de automatización. La API oficial de Meta
+            permite que distintas aplicaciones se comuniquen con WhatsApp
+            mediante una conexión autorizada. En cambio, algunas herramientas
+            no oficiales utilizan un código QR para acceder a una sesión de
+            WhatsApp Web y automatizar el envío de mensajes.
+
+            A continuación, compararemos cómo funcionan ambos métodos,
+            sus diferencias y los riesgos asociados a utilizarlos.
+            El problema no es el código QR en sí, sino el uso de
+            herramientas de automatización no autorizadas.
+        </p>
           <div class="two-grid">
             <article class="panel"><h3>Conexión oficial</h3><div class="mini-flow"><span>Manychat / aplicación</span><span class="arrow">↓</span><span>API oficial + credenciales</span><span class="arrow">↓</span><span>Cliente</span></div><p>Acceso autorizado, plantillas, mecanismos oficiales de seguimiento y cumplimiento. No garantiza que nunca haya restricciones.</p></article>
             <article class="panel risk"><h3>Automatización no autorizada</h3><div class="mini-flow"><span>Herramienta externa</span><span class="arrow">↓</span><span>Sesión web emulada mediante QR</span><span class="arrow">↓</span><span>Cliente</span></div><p>Puede incumplir las condiciones, provocar desconexiones o exponer datos. El QR en sí no es el problema: WhatsApp Web y ciertos procesos de conexión autorizados también utilizan QR.</p></article>
           </div>
           <h2>¿Por qué practicamos con Telegram?</h2>
           <div class="table-wrap"><table><thead><tr><th>Característica</th><th>WhatsApp Cloud API</th><th>Telegram Bot API</th></tr></thead><tbody>
-            <tr><td>Canal oficial</td><td>Meta</td><td>Telegram</td></tr><tr><td>Manychat Free</td><td>No incluye WhatsApp</td><td>Incluye Telegram</td></tr><tr><td>Botones y flujos</td><td>Sí, con restricciones propias</td><td>Sí</td></tr><tr><td>Ventana de atención de 24 h</td><td>Sí</td><td>No existe esa regla de Meta</td></tr><tr><td>Plantillas aprobadas por Meta</td><td>Obligatorias fuera de la ventana</td><td>No</td></tr><tr><td>Inicio del contacto</td><td>Consentimiento y plantilla cuando corresponde</td><td>El usuario debe iniciar el bot antes de que este pueda escribirle</td></tr></tbody></table></div>
-          <div class="notice"><strong>Manychat Free:</strong> según la documentación consultada (diciembre de 2026), incluye hasta 25 contactos activos al mes, Telegram y hasta 4 automatizaciones en vivo. Las funciones adicionales y automatizaciones predeterminadas deben verificarse en cada cuenta. No es lo mismo que una prueba de pago de 14 días.</div>
+            <tr><td>Canal oficial</td><td>Meta</td><td>Telegram</td></tr><tr>
+            <td>Manychat Free</td>
+            <td>No disponible</td>
+            <td>Disponible sin límite temporal</td>
+        </tr>
+        <tr>
+            <td>Manychat Pro</td>
+            <td>Prueba gratuita de 14 días</td>
+            <td>Prueba gratuita de 14 días</td>
+    </tr><tr><td>Botones y flujos</td><td>Sí, con restricciones propias</td><td>Sí</td></tr><tr><td>Ventana de atención de 24 h</td><td>Sí</td><td>No existe esa regla de Meta</td></tr><tr><td>Plantillas aprobadas por Meta</td><td>Obligatorias fuera de la ventana</td><td>No</td></tr><tr><td>Inicio del contacto</td><td>Consentimiento y plantilla cuando corresponde</td><td>El usuario debe iniciar el bot antes de que este pueda escribirle</td></tr></tbody></table></div>
+          <div class="notice"><strong>Manychat Free:</strong> incluye hasta 25 contactos activos al mes, Telegram y hasta 4 automatizaciones en vivo. Las funciones adicionales y automatizaciones predeterminadas deben verificarse en cada cuenta. No es lo mismo que una prueba de pago de 14 días.</div>
           <h2>Glosario esencial</h2>
           <div class="glossary">
             <details><summary>API · Interfaz de programación</summary><p>Conjunto de reglas que permite a dos sistemas comunicarse. Manychat usa la API de Telegram para crear y recibir mensajes.</p></details>
@@ -76,7 +98,32 @@
             <details><summary>BotFather</summary><p>Bot oficial que crea la identidad de un bot de Telegram, administra su perfil y genera su token.</p></details>
             <details><summary>Token</summary><p>Credencial secreta que autoriza el control del bot. Trátala como una contraseña. Nunca se publica ni se comparte en capturas o código frontend. Si se expone, revócala y genera una nueva.</p></details>
             <details><summary>Trigger, acción, flujo y ramificación</summary><p>El disparador inicia el proceso; la acción ejecuta una tarea; el flujo encadena acciones; la ramificación crea caminos según la interacción.</p></details>
-            <details><summary>Keyword, opt-in, opt-out y escalamiento</summary><p>Keyword activa una respuesta al reconocer texto; opt-in es la aceptación de comunicaciones y opt-out su retiro; escalamiento deriva a una persona.</p></details>
+            <details>
+                <summary>Keyword (Palabra clave)</summary>
+                <p>Texto que activa una automatización. Por ejemplo,
+                cuando el cliente escribe EM-1059, el bot muestra
+                la información de ese pedido.</p>
+            </details>
+
+            <details>
+                <summary>Opt-in (Aceptar comunicaciones)</summary>
+                <p>El usuario autoriza recibir determinadas comunicaciones
+                de una empresa, como las notificaciones de sus pedidos.</p>
+            </details>
+
+            <details>
+                <summary>Opt-out (Cancelar comunicaciones)</summary>
+                <p>El usuario retira su autorización para recibir
+                comunicaciones. En EcoMarket utilizamos el botón
+                Cancelar avisos.</p>
+            </details>
+
+            <details>
+                <summary>Escalamiento (Atención humana)</summary>
+                <p>Transferir una consulta del chatbot a una persona
+                cuando se necesita atención personalizada.
+                En EcoMarket utilizamos el botón Atención humana.</p>
+            </details>
           </div>
         </section>
 
